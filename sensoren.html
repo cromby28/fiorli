@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiorli – Kompatible Bluetooth-Sensoren</title>
+    <meta name="description" content="Getestete und kompatible Bluetooth Thermo-Hygrometer für die iOS-App Fiorli – inklusive Tipps zur Einrichtung und Batterie-Infos.">
+    <style>
+        :root {
+            --bg: #f6f8f6;
+            --card: #ffffff;
+            --text: #1b241d;
+            --muted: #5a685e;
+            --accent: #228b4e;
+            --accent-soft: rgba(34, 139, 78, 0.12);
+            --teal: #0f8a8a;
+            --teal-soft: rgba(15, 138, 138, 0.13);
+            --blue: #1d6fd6;
+            --blue-soft: rgba(29, 111, 214, 0.13);
+            --border: #dfe7e1;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #101612;
+                --card: #18211b;
+                --text: #eef3ef;
+                --muted: #a1b0a5;
+                --accent: #45c476;
+                --accent-soft: rgba(69, 196, 118, 0.16);
+                --teal: #4fd1c5;
+                --teal-soft: rgba(79, 209, 197, 0.16);
+                --blue: #60a5fa;
+                --blue-soft: rgba(96, 165, 250, 0.16);
+                --border: #2a382e;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 28px 18px 48px;
+        }
+        header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .lang-switch {
+            font-size: 0.85rem;
+            color: var(--muted);
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .lang-switch a, .lang-switch span {
+            padding: 4px 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+        .lang-switch span.current {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            font-weight: 600;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.92rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+        nav a.active, nav a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        main {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px 24px;
+        }
+        h1 {
+            margin-top: 8px;
+            margin-bottom: 10px;
+            font-size: 1.85rem;
+            line-height: 1.25;
+        }
+        h2 {
+            margin-top: 28px;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        p, li { color: var(--text); }
+        .lead {
+            color: var(--muted);
+            font-size: 1.02rem;
+        }
+        .pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--teal-soft);
+            color: var(--teal);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .info-box {
+            margin: 18px 0 24px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+        }
+        .info-box ul {
+            margin: 8px 0 0;
+            padding-left: 20px;
+        }
+        .info-box li {
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        .sensor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .sensor-card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 18px;
+            scroll-margin-top: 20px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .sensor-card:target {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px var(--teal-soft);
+        }
+        .sensor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .sensor-card h3 {
+            margin: 0;
+            font-size: 1.12rem;
+        }
+        .sensor-env {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-tested {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .badge-compatible {
+            background: var(--teal-soft);
+            color: var(--teal);
+        }
+        .badge-outdoor {
+            background: var(--blue-soft);
+            color: var(--blue);
+        }
+        .sensor-desc {
+            margin: 10px 0 12px;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+        .sensor-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+        .battery {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        .button {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .button-placeholder {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--muted);
+            border: 1px dashed var(--border);
+            font-weight: 600;
+            font-size: 0.86rem;
+        }
+        .disclosure-box {
+            margin-top: 24px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        footer a { color: var(--muted); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="header-top">
+            <a class="brand" href="index.html">🌿 Fiorli</a>
+            <div class="lang-switch" aria-label="Sprache">
+                <span class="current">DE</span>
+                <a href="en/sensors.html">EN</a>
+            </div>
+        </div>
+        <nav aria-label="Navigation">
+            <a href="index.html">Support &amp; FAQ</a>
+            <a class="active" href="sensoren.html">Sensoren</a>
+            <a href="datenschutz.html">Datenschutz</a>
+            <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+            <a href="impressum.html">Impressum</a>
+        </nav>
+    </header>
+
+    <main>
+        <span class="pill">Bluetooth Thermo-Hygrometer</span>
+        <h1>Getestete &amp; kompatible Sensoren</h1>
+        <p class="lead">
+            Fiorli liest Temperatur, Luftfeuchtigkeit und Akkustand direkt über Bluetooth-Signale (BLE) auf deinem iPhone aus – ganz ohne Hersteller-Cloud, ohne Registrierung und ohne manuelles Koppeln in den iOS-Einstellungen.
+        </p>
+
+        <div class="info-box">
+            <strong>So funktioniert die Einrichtung in Fiorli</strong>
+            <ul>
+                <li>Lege die Batterien in den Sensor ein und halte dein iPhone in der Nähe.</li>
+                <li>Öffne in Fiorli den Tab <strong>Klima</strong> – erkannte Sensoren erscheinen automatisch und lassen sich einem Raum zuordnen.</li>
+                <li>Die Gießintervalle aller Pflanzen in diesem Raum passen sich anschließend automatisch an echte Raumwerte an.</li>
+                <li>Im kostenlosen Tarif ist <strong>1 Sensor inklusive</strong>; mit <strong>Fiorli Pro</strong> nutzt du unbegrenzt viele Sensoren.</li>
+            </ul>
+        </div>
+
+        <h2>Empfohlene Modelle</h2>
+        <div class="sensor-list">
+            <article class="sensor-card" id="govee-h5075">
+                <div class="sensor-header">
+                    <div>
+                        <h3>Govee H5075</h3>
+                        <div class="sensor-env">Innen · Mit Display</div>
+                    </div>
+                    <span class="badge badge-tested">Von uns getestet</span>
+                </div>
+                <p class="sensor-desc">
+                    Großes, gut ablesbares LC-Display, schnelle Bluetooth-Updates und zuverlässige Messgenauigkeit. Ideal für Wohnzimmer, Schlafzimmer oder Arbeitszimmer, wenn du Temperatur und Luftfeuchtigkeit auch direkt im Raum ablesen möchtest.
+                </p>
+                <div class="sensor-meta">
+                    <span class="battery">🔋 2× AAA · ca. 1 Jahr Laufzeit</span>
+                    <!-- AFFILIATE-LINK: Sobald bereit, das <span> unten durch den <a>-Link ersetzen:
+                    <a class="button" href="DEIN_AFFILIATE_LINK" target="_blank" rel="sponsored noopener noreferrer">Bei Amazon ansehen *</a>
+                    -->
+                    <span class="button-placeholder">Bezugslink folgt in Kürze *</span>
+                </div>
+            </article>
+
+            <article class="sensor-card" id="govee-h5074">
+                <div class="sensor-header">
+                    <div>
+                        <h3>Govee H5074</h3>
+                        <div class="sensor-env">Innen · Kompakt</div>
+                    </div>
+                    <span class="badge badge-tested">Von uns getestet</span>
+                </div>
+                <p class="sensor-desc">
+                    Sehr kompakt und unauffällig ohne eigenes Display – perfekt für Pflanzenregale, schmale Fensterbänke oder Vitrinen, in denen ein kleines Gerät kaum auffallen soll.
+                </p>
+                <div class="sensor-meta">
+                    <span class="battery">🔋 1× CR2477 · ca. 1 Jahr Laufzeit</span>
+                    <!-- AFFILIATE-LINK: Sobald bereit, das <span> unten durch den <a>-Link ersetzen:
+                    <a class="button" href="DEIN_AFFILIATE_LINK" target="_blank" rel="sponsored noopener noreferrer">Bei Amazon ansehen *</a>
+                    -->
+                    <span class="button-placeholder">Bezugslink folgt in Kürze *</span>
+                </div>
+            </article>
+
+            <article class="sensor-card" id="govee-h5100">
+                <div class="sensor-header">
+                    <div>
+                        <h3>Govee H5100</h3>
+                        <div class="sensor-env">Innen · Mini</div>
+                    </div>
+                    <span class="badge badge-compatible">Kompatibel</span>
+                </div>
+                <p class="sensor-desc">
+                    Besonders kleiner Mini-Sensor – praktisch, wenn du mehrere Räume oder verschiedene Standorte unauffällig gleichzeitig überwachen möchtest.
+                </p>
+                <div class="sensor-meta">
+                    <span class="battery">🔋 1× CR2477 · lange Laufzeit</span>
+                    <!-- AFFILIATE-LINK: Sobald bereit, das <span> unten durch den <a>-Link ersetzen:
+                    <a class="button" href="DEIN_AFFILIATE_LINK" target="_blank" rel="sponsored noopener noreferrer">Bei Amazon ansehen *</a>
+                    -->
+                    <span class="button-placeholder">Bezugslink folgt in Kürze *</span>
+                </div>
+            </article>
+
+            <article class="sensor-card" id="switchbot-meter">
+                <div class="sensor-header">
+                    <div>
+                        <h3>SwitchBot Indoor/Outdoor Meter</h3>
+                        <div class="sensor-env">Innen &amp; Außen · IP65</div>
+                    </div>
+                    <span class="badge badge-outdoor">Kompatibel</span>
+                </div>
+                <p class="sensor-desc">
+                    Spritzwassergeschützt nach IP65 und besonders langlebig – optimal für Balkon, Terrasse, Wintergarten oder ein kleines Gewächshaus.
+                </p>
+                <div class="sensor-meta">
+                    <span class="battery">🔋 2× AAA · ca. 2 Jahre Laufzeit</span>
+                    <!-- AFFILIATE-LINK: Sobald bereit, das <span> unten durch den <a>-Link ersetzen:
+                    <a class="button" href="DEIN_AFFILIATE_LINK" target="_blank" rel="sponsored noopener noreferrer">Bei Amazon ansehen *</a>
+                    -->
+                    <span class="button-placeholder">Bezugslink folgt in Kürze *</span>
+                </div>
+            </article>
+        </div>
+
+        <h2>Weitere kompatible Protokolle</h2>
+        <p>
+            Neben den oben genannten Modellen unterstützt Fiorli viele weitere <strong>Govee H50xx / H51xx</strong> Bluetooth-Hygrometer sowie Sensoren mit freier BLE-Firmware (<strong>ATC1441 / pvvx</strong>, z. B. geflashte Xiaomi LYWSD03MMC).
+        </p>
+        <p class="lead" style="font-size: 0.94rem;">
+            Du nutzt ein anderes Modell, das gut funktioniert oder noch nicht erkannt wird? Schreib uns gerne an
+            <a href="mailto:fiorli.support@gmail.com?subject=Fiorli%20Sensor-Feedback">fiorli.support@gmail.com</a>.
+        </p>
+
+        <div class="disclosure-box">
+            <strong>* Transparenz- &amp; Werbehinweis:</strong>
+            Mit einem Sternchen (*) gekennzeichnete Produktlinks sind Affiliate-Links (Partnerlinks). Wenn du über einen solchen Link bestellst, erhalten wir eine kleine Provision – für dich entstehen dadurch keine zusätzlichen Kosten und der Preis bleibt gleich. Alle genannten Marken- und Produktnamen sind Eigentum der jeweiligen Rechteinhaber; es besteht keine offizielle Partnerschaft mit den genannten Herstellern.
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            &copy; <span id="year">2026</span> Carlos Reinhardt · Fiorli ·
+            <a href="index.html">Support</a> ·
+            <a href="datenschutz.html">Datenschutz</a> ·
+            <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a> ·
+            <a href="impressum.html">Impressum</a>
+        </p>
+    </footer>
+</div>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
