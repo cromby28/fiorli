@@ -182,6 +182,42 @@
             text-decoration: none;
             font-weight: 600;
         }
+        .dev-note {
+            margin: 0 0 28px;
+            padding: 22px 22px 18px;
+            border-radius: 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+        .dev-note h2 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-size: 1.12rem;
+        }
+        .dev-note h2.dev-note-title {
+            margin-top: 10px;
+            margin-bottom: 12px;
+            font-size: 1.55rem;
+            line-height: 1.25;
+        }
+        .dev-note p {
+            margin: 0 0 12px;
+            font-size: 0.96rem;
+        }
+        .dev-note p:last-child { margin-bottom: 0; }
+        .dev-note ul {
+            margin: 6px 0 14px;
+            padding-left: 20px;
+        }
+        .dev-note li {
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .section-divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 26px 0 24px;
+        }
         footer {
             margin-top: 24px;
             text-align: center;
@@ -211,6 +247,47 @@
     </header>
 
     <main>
+        <section class="dev-note" aria-label="Persönliche Nachricht vom Entwickler">
+            <span class="pill">Persönliche Nachricht vom Entwickler</span>
+            <h2 class="dev-note-title">Willkommen in der Fiorli App!</h2>
+            <p>In diesem kurzen Rundgang möchte ich dir kurz nahelegen, was diese App ist (und was sie nicht ist), warum ich sie gebaut habe und warum du dich für sie entschieden haben könntest.</p>
+            <p>Aber keine Sorge: Mir ist völlig klar, dass Menschen faul sind, im kommerziellen App-Universum mit vielen sehr langen Texten wie AGB, Datenschutzvereinbarungen und vielem mehr bestrahlt werden und diese Dinge deshalb häufig einfach bestätigen.</p>
+            <p>Das kannst du auch hier tun. Wenn du einfach nur eine schnelle „Set and Forget“-Lösung für das Managen deiner Pflanzen suchst, ohne dir persönliche Reden über idealistische Grundsätze zur App-Entwicklung von irgendeinem Typen aus dem Internet durchzulesen, dann fühl dich frei, die nachfolgenden Zeilen einfach zu überspringen. Das tut mir nicht weh und wird auch kein Verlust sein.</p>
+
+            <h2>Was ist Fiorli?</h2>
+            <p>Fiorli ist eine „Set and Forget“-Lösung für das Management deiner Pflanzen. Hierzu gehört vor allem das regelmäßige Erinnern (als Hauptaufgabe) an das Gießen deiner Pflanzen. Um dem gerecht zu werden, beinhaltet Fiorli aber mehr als nur das reine Erinnern nach Kalendertagen. Der Anspruch ist es, eine so einfach zu verstehende Lösung zu bieten, die dich als Nutzer ermächtigt, die App eigenständig zu nutzen, ohne dich durch Dokumentation kämpfen zu müssen (da wären wir wieder bei der Lesefaulheit).</p>
+            <p>Fiorli ist aus reiner Frustration entstanden. Aktuelle Lösungen, die du im App Store findest, erwarten oft von dir, dass du ein kostenpflichtiges Abomodell akzeptierst (meist zwischen 20 und 40 Euro pro Jahr) – für den Dienst der regelmäßigen Erinnerung an das Gießen deiner Pflanzen. Oft fordern besagte Lösungen auch, dass du ein eigenes Nutzerkonto erstellst, deine Daten freigibst und diese auf einem Server (meist im Ausland) speicherst. Ich betone nochmal: Das alles, damit dich jemand daran erinnert, dass du deine Pflanzen gießen sollst.</p>
+            <p>Fiorli verfolgt eine andere, minimal-invasive Strategie. Da ich diese App aktuell nur für iOS zur Verfügung stelle, ist die Grundvoraussetzung dafür, dass du hier gelandet bist, schon mal ein iPhone. Wenn du ein iPhone besitzt, besitzt du auch bereits eine Apple-ID und damit einen (wenn auch kleinen) Grundstock an iCloud-Speicher. Du erfüllst somit schon alle Voraussetzungen für ein vollwertiges Nutzererlebnis wie das Teilen deiner Pflanzen im Haushalt und das Sichern in der iCloud – ganz ohne, dass ich auch noch deine Daten erheben muss.</p>
+            <p>Du musst dich nirgendwo einloggen, dir keine extra Gedanken um Passwörter machen und auch keine Angst um die Sicherheit deiner Daten auf fremden Servern haben. Das alles wird über Apples eigenes Framework gehandhabt – und denen hast du an diesem Punkt sowieso schon deine Daten anvertraut.</p>
+
+            <h2>Wie funktioniert Fiorli?</h2>
+            <p>Fiorli nutzt ein mathematisches Modell, das basierend auf Nutzereingaben die passenden Gießintervalle für eine spezifische Pflanzengattung annähert. Hierzu zählen:</p>
+            <ul>
+                <li>Raumtemperatur &amp; Luftfeuchte</li>
+                <li>Lichtverhältnisse</li>
+                <li>Substrat</li>
+                <li>Topfeigenschaften (Größe, Ablauf etc.)</li>
+            </ul>
+            <p>Ich betone hier ganz bewusst „annähert“, da ohne eine Messschnittstelle direkt in den Töpfen der Pflanzen eine exakte Vorhersage der Gießintervalle nicht möglich ist. Mathematische Modelle sind reine „Numbers in, Numbers out“-Maschinen. Das bedeutet, dass der generierte Output immer nur so gut sein kann wie der Input des Nutzers. Übersetzt: Fehler bei der Topf- und Substratwahl führen zu unerwünschten Intervallen.</p>
+            <p>Ohne ein kompatibles Thermometer kann das Raumklima manuell eingestellt werden. Das ist aber nicht der primär vorgesehene Nutzungsweg, da häufiges Nachjustieren zusätzliche Reibungspunkte bedeutet und nicht mehr dem „Set and Forget“-Prinzip gerecht wird. Kompatible Thermometer sind in der Anschaffung meist günstiger als auch nur eine der Pflanzen, die du damit managen möchtest. Das spricht aus meiner Sicht sehr für ein Thermometer in der Kosten-Nutzen-Abwägung.</p>
+            <p>Fiorli bietet auch die Möglichkeit, Pflanzen mithilfe entsprechender Thermometer im Außenbereich zu managen. Jedoch ist die App klar auf den Einsatz im Innenraum optimiert. Die Bedingungen draußen können also durchaus zu Problemen und Herausforderungen führen, die bei der Entwicklung dieser App nicht adressiert wurden.</p>
+            <p>Mit Fiorli hast du außerdem die Möglichkeit, Pflanzen mittels KI zu erkennen, um dir das manuelle Suchen im Katalog zu ersparen. Aber halt – habe ich dir nicht eben noch erzählt, dass Fiorli keine Daten auf Servern verarbeitet? Richtig.</p>
+            <p>Das hier verwendete Modell basiert auf einem Open-Weight-Modell namens BioCLIP 2, das auf der Open-Source-Architektur OpenCLIP (basierend auf OpenAIs CLIP-Ansatz) aufbaut. Es wurde für diesen Bedarfsrahmen angepasst und läuft komplett lokal auf deiner eigenen Hardware. Keine Daten – wie Fotos von deinem Innenraum – werden dein Gerät jemals verlassen. Die Lösung ist somit recht elegant im Umgang mit deinen persönlichen Daten, aber auch nicht perfekt: Sie funktioniert nur so gut, wie die Fotos es zulassen, und kann entsprechend nicht zaubern. Wenn du die hinterlegten Tipps und Tricks befolgst, wirst du aber hoffentlich gute Ergebnisse erzielen.</p>
+
+            <h2>Was ist Fiorli nicht?</h2>
+            <p>Fiorli ist in erster Linie ein unabhängiges Projekt und kein gewinnmaximierendes Konzernprodukt. Mir geht es nicht darum, mit Abos oder kommerziellen Best-Practice-Tricks das Maximum aus dir herauszuholen.</p>
+            <p>Du fragst dich bestimmt gerade, wie ich das in einem Atemzug sagen und gleichzeitig eine kostenpflichtige Pro-Version anbieten kann? ... Es liegt in der menschlichen Natur, dass meist solange mit Idealismus argumentiert wird, solange es nicht das eigene Portemonnaie betrifft. Die Realität, eine App im Apple-Ökosystem zu entwickeln, sieht leider so aus, dass dies mit laufenden Kosten einhergeht: Dazu gehören der jährliche Mitgliedsbeitrag für die Apple Developer Mitgliedschaft von aktuell 99 Euro pro Jahr sowie die Hardware-Kosten – denn um für dieses Ökosystem zu entwickeln, braucht man gezwungenermaßen auch Hardware aus eben jenem.</p>
+            <p>Auch wenn sich diese Kosten umgehen ließen, wenn ich die App nur für mein privates Gerät bauen würde, sind sie ein essenzieller Preis für die Veröffentlichung im App Store. Zur Realität gehört auch, dass in Deutschland zur Monetarisierung einer App mindestens ein Gewerbe notwendig ist, was mit einmaligen Anmeldekosten von etwa 25 Euro und zusätzlichem Verwaltungsaufwand einhergeht. Zudem gehen bei kleinen Entwicklern Stand jetzt 15&nbsp;% der Einnahmen direkt an Apple. Sieh die restlichen Einnahmen einfach als Aufwandsentschädigung dafür, dass ich mich darum kümmere und meine Lösung zur Verfügung stelle ;).</p>
+            <p>Außerdem habe ich mir viele Gedanken gemacht, wie ein möglichst faires Modell aussehen kann: Befindest du dich in einem gemeinsamen Haushalt mit Fiorli, musst du dir die Pro-Version nicht extra kaufen. Es reicht, wenn eine Person im Haushalt (ab einer gewissen Anzahl an Pflanzen) diese besitzt – du kannst im gemeinsamen Haushalt auch in der Gratis-Version alle Pflanzen einsehen und mitgießen.</p>
+            <p>Auch ist Fiorli sicher nicht die beste Lösung für jeden. Ich erhebe weder Anspruch auf Fehlerfreiheit noch darauf, dass diese Lösung für jeden die ästhetisch ansprechendste ist. Fiorli erfüllt einzig den Anspruch, das zu sein, was ich als die bestmögliche Lösung erachte. Sollte dir das nicht passen, bieten die heutigen Zeiten mithilfe von KI die besten Voraussetzungen, dir deine ganz eigene perfekte Lösung für dein pflanzenspezifisches Problem zu bauen. Für alle, die das nicht wollen, bietet Fiorli einfach eine von vielen möglichen Lösungen.</p>
+
+            <h2>Was nun?</h2>
+            <p>Wenn du es beim Lesen des Textes bis hierher geschafft hast, dann freue dich! Du gehörst wahrscheinlich zu einer sehr geringen Minderheit an Menschen, die den Willen gezeigt haben, die App-Einleitung irgendeines Typen zu lesen, mit dem du privat nichts zu tun hast. Hab Spaß mit Fiorli als Alltagshelfer – ich hoffe, sie hilft dir dabei, dein persönliches Pflanzen-Chaos besser zu managen.</p>
+            <p>Für sonstige Fragen erreichst du mich jederzeit unter der Support-Mailadresse <a href="mailto:fiorli.support@gmail.com">fiorli.support@gmail.com</a>.</p>
+        </section>
+
+        <hr class="section-divider">
+
         <span class="pill">iOS App Support</span>
         <h1>Willkommen beim Fiorli Support</h1>
         <p class="lead">
@@ -237,8 +314,8 @@
         <details>
             <summary>Wie funktioniert Fiorli Pro (Einmalkauf ohne Abo)?</summary>
             <p>
-                Die Basisversion von Fiorli ist kostenlos und umfasst bis zu 3 Pflanzen, 1 Bluetooth-Sensor sowie 3 kostenlose KI-Erkennungstests.
-                Mit <strong>Fiorli Pro</strong> (einmaliger In-App-Kauf, kein Abo) schaltest du unbegrenzt viele Pflanzen, unbegrenzt viele Sensoren, unbegrenzte KI-Erkennung, automatisches iCloud-Backup sowie das Teilen deines Haushalts über iCloud frei.
+                Die Basisversion von Fiorli ist kostenlos und umfasst bis zu 4 Pflanzen, 1 Bluetooth-Sensor, 3 kostenlose KI-Erkennungstests sowie dein persönliches automatisches iCloud-Backup.
+                Mit <strong>Fiorli Pro</strong> (einmaliger In-App-Kauf, kein Abo) schaltest du unbegrenzt viele Pflanzen, unbegrenzt viele Sensoren, unbegrenzte KI-Erkennung sowie das Teilen deines Haushalts (und Urlaubsvertretung) über iCloud (inkl. Apple Familienfreigabe) frei.
             </p>
         </details>
 
