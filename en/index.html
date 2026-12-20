@@ -182,6 +182,42 @@
             text-decoration: none;
             font-weight: 600;
         }
+        .dev-note {
+            margin: 0 0 28px;
+            padding: 22px 22px 18px;
+            border-radius: 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+        .dev-note h2 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-size: 1.12rem;
+        }
+        .dev-note h2.dev-note-title {
+            margin-top: 10px;
+            margin-bottom: 12px;
+            font-size: 1.55rem;
+            line-height: 1.25;
+        }
+        .dev-note p {
+            margin: 0 0 12px;
+            font-size: 0.96rem;
+        }
+        .dev-note p:last-child { margin-bottom: 0; }
+        .dev-note ul {
+            margin: 6px 0 14px;
+            padding-left: 20px;
+        }
+        .dev-note li {
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .section-divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 26px 0 24px;
+        }
         footer {
             margin-top: 24px;
             text-align: center;
@@ -211,6 +247,47 @@
     </header>
 
     <main>
+        <section class="dev-note" aria-label="A Personal Note from the Developer">
+            <span class="pill">A Personal Note from the Developer</span>
+            <h2 class="dev-note-title">Welcome to the Fiorli App!</h2>
+            <p>In this quick introduction, I’d like to share what this app is (and what it isn’t), why I built it, and why you might have chosen it.</p>
+            <p>But don’t worry: I’m fully aware that people are lazy, get bombarded in the commercial app world with endless walls of text like terms of service and privacy policies, and usually just tap confirm without reading them.</p>
+            <p>You can do the exact same thing here. If you’re just looking for a quick “set and forget” solution to manage your plants without reading a personal speech about idealistic app-development principles from some guy on the internet, feel free to skip right past the lines below. My feelings won’t be hurt, and you won’t miss out on anything.</p>
+
+            <h2>What is Fiorli?</h2>
+            <p>Fiorli is a “set and forget” solution for managing your plants. Above all, that means reminding you regularly when to water them. To actually do that well, Fiorli goes beyond rigid calendar reminders. The goal is to offer a tool simple enough that you can use it effortlessly on your own without wading through documentation (back to being too lazy to read).</p>
+            <p>Fiorli was born out of pure frustration. Most existing apps on the App Store expect you to sign up for a paid subscription (usually 20 to 40 euros per year) — just to be reminded when to water your plants. On top of that, they often require you to create an account, hand over your data, and store it on remote servers (usually abroad). Let me repeat that: all of this just so someone can remind you to water your plants.</p>
+            <p>Fiorli takes a different, minimally invasive approach. Since I currently only build this app for iOS, the fact that you’re reading this means you already own an iPhone — which means you already have an Apple ID and at least a small amount of iCloud storage. That already gives you everything needed for the full experience, like sharing your plants with your household and backing them up to iCloud — without me ever needing to collect your data.</p>
+            <p>You don’t have to log in anywhere, worry about another password, or wonder how safe your data is on third-party servers. Everything runs through Apple’s own framework — and at this point, you’ve already trusted them with your data anyway.</p>
+
+            <h2>How does Fiorli work?</h2>
+            <p>Fiorli uses a mathematical model that approximates the right watering intervals for a given plant genus based on your inputs. These include:</p>
+            <ul>
+                <li>Room temperature &amp; humidity</li>
+                <li>Light conditions</li>
+                <li>Substrate</li>
+                <li>Pot properties (size, drainage, etc.)</li>
+            </ul>
+            <p>I deliberately say “approximates”, because without a moisture probe inside every pot, an exact prediction isn’t possible. Mathematical models are pure “numbers in, numbers out” machines: the output can only ever be as good as the input. In plain English: picking the wrong pot or substrate will lead to off-target intervals.</p>
+            <p>Without a compatible thermo-hygrometer, you can adjust your room climate manually. That isn’t the primary way the app is meant to be used, though, since constantly tweaking sliders adds friction and defeats the “set and forget” idea. Compatible sensors usually cost less than a single plant you’re caring for — which, in my view, makes them well worth it.</p>
+            <p>You can also use Fiorli with compatible sensors for outdoor plants, though the app is clearly optimized for indoor spaces. Outdoor conditions can introduce variables and edge cases that weren’t specifically addressed when building this app.</p>
+            <p>Fiorli also lets you identify plants using AI so you don’t have to search the catalog manually. Wait a second — didn’t I just tell you Fiorli doesn’t process your data on servers? Exactly.</p>
+            <p>The model used here is based on an open-weight model called BioCLIP 2, built on the open-source OpenCLIP architecture (inspired by OpenAI’s CLIP approach). It was adapted for this use case and runs 100% locally on your own hardware. No data — including photos of your home — ever leaves your device. That makes it a pretty neat solution for protecting your privacy, though it isn’t magic: it’s only as good as the photo you give it. Follow the built-in photo tips, and you should get solid results.</p>
+
+            <h2>What is Fiorli not?</h2>
+            <p>Fiorli is first and foremost an independent project, not a profit-maximizing corporate product. I’m not trying to squeeze the most money out of you with subscriptions or dark-pattern monetization tricks.</p>
+            <p>You’re probably wondering how I can say that in one breath and still offer a paid Pro version? ... It’s human nature that idealism is easy right up until it hits your own wallet. The reality of developing an app in Apple’s ecosystem is that it comes with ongoing costs: the Apple Developer Program membership (currently €99/year) plus hardware costs — because building for this ecosystem requires owning hardware from it.</p>
+            <p>Even though those costs wouldn’t exist if I only built the app for my own phone, they’re the unavoidable price of publishing on the App Store. In Germany, monetizing an app also requires registering a small business (~€25 one-time fee plus ongoing paperwork), and Apple currently takes 15% of revenue from small developers. Think of whatever’s left as a small thank-you for maintaining the app and making it available ;).</p>
+            <p>I also put a lot of thought into keeping the pricing as fair as possible: if you share a Fiorli household, you don’t have to buy Pro yourself. Only one person in the household needs it (once you pass the free plant limit) — everyone else can still view all plants and help water them on the free tier.</p>
+            <p>Fiorli certainly isn’t the best solution for everyone either. I don’t claim it’s bug-free, nor that its design will suit every taste. It simply aims to be what I personally consider the best approach. If it’s not for you, today’s AI tools make it easier than ever to build your own tailor-made solution for your exact plant-care needs. For everyone who’d rather not, Fiorli is simply one option among many.</p>
+
+            <h2>What now?</h2>
+            <p>If you actually made it all the way down here, congratulations! You’re probably part of a tiny minority of people willing to read the app intro of some random guy you’ve never met. Enjoy using Fiorli as an everyday helper — I hope it helps you tame your own personal plant chaos.</p>
+            <p>For any other questions, you can reach me anytime at my support email <a href="mailto:fiorli.support@gmail.com">fiorli.support@gmail.com</a>.</p>
+        </section>
+
+        <hr class="section-divider">
+
         <span class="pill">iOS App Support</span>
         <h1>Welcome to Fiorli Support</h1>
         <p class="lead">
@@ -237,8 +314,8 @@
         <details>
             <summary>How does Fiorli Pro work (one-time purchase, no subscription)?</summary>
             <p>
-                The free version of Fiorli includes up to 3 plants, 1 Bluetooth sensor, and 3 free AI plant recognition trials.
-                <strong>Fiorli Pro</strong> is a single one-time in-app purchase (no subscription) that unlocks unlimited plants, unlimited Bluetooth sensors, unlimited AI recognition, automatic iCloud backup, and iCloud household sharing.
+                The free version of Fiorli includes up to 4 plants, 1 Bluetooth sensor, 3 free AI plant recognition trials, and automatic personal iCloud backup.
+                <strong>Fiorli Pro</strong> is a single one-time in-app purchase (no subscription) that unlocks unlimited plants, unlimited Bluetooth sensors, unlimited AI recognition, and iCloud household &amp; vacation sharing (with Apple Family Sharing included).
             </p>
         </details>
 
